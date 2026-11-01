@@ -20,7 +20,7 @@ interface IAggregator {
 /// 17 rounds, $0.008 -> $0.07, pay with ETH/USDC/USDT, no owner, no pause, no refunds.
 /// Every payment is forwarded to the treasury in the same transaction. This contract never holds buyer funds.
 /// Buyers pass a minimum number of tokens (minTokens) so a round change cannot give them fewer tokens than expected.
-/// Rules cannot be changed after deployment. NOT AUDITED: do not use on mainnet before an audit.
+/// Rules cannot be changed after deployment. Audit status at deployment: in progress. The final report will be published on the official website.
 contract OdysseyPresale is ReentrancyGuard {
     using SafeERC20 for IERC20;
 
