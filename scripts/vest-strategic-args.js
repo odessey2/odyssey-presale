@@ -4,5 +4,5 @@ module.exports = [
   "0x736007C4f9feAb366a1F42d5a76f84273A1D49E6",
   process.env.STRATEGIC_WALLET,
   "15552000",
-  "62208000",
+  "20736000",
 ];

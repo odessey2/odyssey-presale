@@ -4,5 +4,5 @@ module.exports = [
   "0x736007C4f9feAb366a1F42d5a76f84273A1D49E6",
   process.env.DAO_TREASURY_WALLET,
   "15552000",
-  "124416000",
+  "31104000",
 ];

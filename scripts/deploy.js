@@ -119,9 +119,9 @@ async function main() {
   await (await token.transfer(w.liquidityWallet, E(180_000_000))).wait(); // liquidity (lock the LP tokens!)
   await (await token.transfer(w.security, E(90_000_000))).wait(); // security reserve
   await vest("Team", w.team, 210_000_000, 6, 12);
-  await vest("DAO treasury", w.daoTreasury, 225_000_000, 6, 48);
-  await vest("Strategic reserve", w.strategic, 75_000_000, 6, 24);
-  await vest("Advisors", w.advisors, 45_000_000, 6, 18);
+  await vest("DAO treasury", w.daoTreasury, 225_000_000, 6, 12);
+  await vest("Strategic reserve", w.strategic, 75_000_000, 6, 8);
+  await vest("Advisors", w.advisors, 45_000_000, 6, 10);
 
   const left = await token.balanceOf(deployer.address);
   if (left !== 0n) {
