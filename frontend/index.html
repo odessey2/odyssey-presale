@@ -121,7 +121,24 @@ if (!CFG.testnet) $("net").style.display = "none";
 function say(t, c) { const m = $("msg"); m.textContent = t; m.className = c || ""; }
 function err(e) {
   if (e && e.code === "ACTION_REJECTED") return "Cancelled in your wallet.";
-  return (e && (e.reason || e.shortMessage || e.message)) || "Unknown error";
+  const d = (e && (e.data || (e.info && e.info.error && e.info.error.data))) || "";
+  if (typeof d === "string") {
+    if (d.startsWith(ethers.id("ERC20InsufficientBalance(address,uint256,uint256)").slice(0, 10))) return "Your wallet does not hold enough of this token for this purchase.";
+    if (d.startsWith(ethers.id("ERC20InsufficientAllowance(address,uint256,uint256)").slice(0, 10))) return "The approval is too small. Approve the token again, then buy.";
+  }
+  const m = (e && (e.reason || e.shortMessage || e.message)) || "Unknown error";
+  const known = {
+    "below minimum": "The purchase is below the $80 minimum.",
+    "wallet limit": "This purchase would take your wallet over the $2,000 total limit.",
+    "round limit": "This purchase would take your wallet over the $700 limit for this round.",
+    "slippage": "The price changed (a new round started). Check the new price and try again.",
+    "stale price": "The price feed is out of date. Try again in a few minutes.",
+    "not started": "The presale has not started yet.",
+    "presale ended": "The presale has ended.",
+    "round sold out": "This round just sold out. Try again."
+  };
+  for (const k in known) if (m.includes(k)) return known[k];
+  return m;
 }
 
 async function ensureNet() {
@@ -211,6 +228,7 @@ function upd() {
   if (usd < 80) { t = "Below the $80 minimum. The purchase will be rejected."; est.className = "bad"; }
   else if (usd > A) { t = "Above your remaining limit of $" + f(A, 2) + ". The purchase will be rejected."; est.className = "bad"; }
   est.textContent = t;
+  btn.disabled = usd < 80 || usd > A;
 }
 
 async function buy() {
