@@ -1,8 +1,8 @@
-# Odyssey DEX: ODX token, presale and vesting contracts
+﻿# Odyssey DEX: ODX token, presale and vesting contracts
 
 ## Status
 - Independent technical review done. **Formal audit: in progress, report not published yet.**
-- Tests: `npx hardhat test` (50 passing; 6 mainnet-fork tests run only with `FORK=1`).
+- Tests: `npx hardhat test` (53 passing; 6 mainnet-fork tests run only with `FORK=1`).
 - Do not deploy to mainnet before the audit report is published and every finding is fixed.
 
 ## Contracts
