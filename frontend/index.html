@@ -74,7 +74,7 @@ a{color:var(--ac)}
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js" integrity="sha384-6Zl0Pc8zjSz8KvmNeXRvUQgY4ryFb+BwDvKCmLYcBME0joAaru491tQgi9B7zsMM" crossorigin="anonymous"></script>
 <script>
 // ===== CONFIG: change only this block (e.g. for mainnet) =====
 const CFG = {
@@ -98,8 +98,8 @@ const ABI = [
   "function purchased(address) view returns (uint256)",
   "function claimable(address) view returns (uint256)",
   "function unlockedPercent() view returns (uint256)",
-  "function buyWithETH() payable",
-  "function buyWithToken(address asset,uint256 amount)",
+  "function buyWithETH(uint256 minTokens) payable",
+  "function buyWithToken(address asset,uint256 amount,uint256 minTokens)",
   "function claim()"
 ];
 const ERC = [
@@ -219,10 +219,11 @@ async function buy() {
     await ensureNet();
     signer = await new ethers.BrowserProvider(window.ethereum).getSigner();
     const a = $("asset").value, raw = $("amt").value.trim(), p = P(signer);
+    const minTok = ethers.parseEther((usdOf() / S.price * 0.99).toFixed(6));
     let tx;
     if (a === "ETH") {
       say("Confirm the purchase in your wallet...");
-      tx = await p.buyWithETH({ value: ethers.parseEther(raw) });
+      tx = await p.buyWithETH(minTok, { value: ethers.parseEther(raw) });
     } else {
       const addr = CFG[a.toLowerCase()], amt = ethers.parseUnits(raw, 6);
       const t = new ethers.Contract(addr, ERC, signer);
@@ -233,7 +234,7 @@ async function buy() {
         await (await t.approve(CFG.presale, amt)).wait();
         say("Now confirm the purchase in your wallet...");
       }
-      tx = await p.buyWithToken(addr, amt);
+      tx = await p.buyWithToken(addr, amt, minTok);
     }
     say("Waiting for confirmation...");
     await tx.wait();

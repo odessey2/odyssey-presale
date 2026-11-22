@@ -9,3 +9,6 @@ coverage.json
 
 *.bak
 *.zip
+
+_share/
+!.env.example

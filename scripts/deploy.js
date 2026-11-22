@@ -19,6 +19,23 @@ const MAINNET = {
   usdtUsdFeed: "0x3E7d1eAB13ad0104d2750B8863b489D65364e32D",
 };
 
+// Mainnet: every project wallet must be a Safe that needs at least MIN_SAFE_THRESHOLD signatures.
+const SAFE_ABI = ["function getThreshold() view returns (uint256)", "function getOwners() view returns (address[])"];
+async function requireSafe(label, addr, minThreshold) {
+  if ((await ethers.provider.getCode(addr)) === "0x") throw new Error(`${label} (${addr}) has no contract code. Use a Safe multisig.`);
+  const safe = new ethers.Contract(addr, SAFE_ABI, ethers.provider);
+  let threshold, owners;
+  try {
+    [threshold, owners] = await Promise.all([safe.getThreshold(), safe.getOwners()]);
+  } catch {
+    throw new Error(`${label} (${addr}) is not a Safe (getThreshold/getOwners failed).`);
+  }
+  if (threshold < BigInt(minThreshold)) {
+    throw new Error(`${label} is a ${threshold}-of-${owners.length} Safe; at least ${minThreshold} signers are required.`);
+  }
+  console.log(`${label}: Safe ${threshold}-of-${owners.length} OK`);
+}
+
 function need(name) {
   const v = process.env[name];
   if (!v || !ethers.isAddress(v)) throw new Error(`Set ${name} in .env to a valid address`);
@@ -64,10 +81,11 @@ async function main() {
 
   // Mainnet-only safety checks
   if (IS_MAINNET) {
-    const code = await ethers.provider.getCode(w.treasuryMultisig);
-    if (code === "0x") {
-      throw new Error("TREASURY_MULTISIG has no contract code on mainnet. Is it a real Safe on THIS network?");
+    if (!FORK_DRY_RUN && startTime < Date.now() / 1000 + 3600) {
+      throw new Error("PRESALE_START_UNIX must be at least 1 hour away on mainnet.");
     }
+    const minThreshold = Number(process.env.MIN_SAFE_THRESHOLD || 2);
+    for (const [label, addr] of Object.entries(w)) await requireSafe(label, addr, minThreshold);
     for (const [label, addr] of Object.entries(w)) {
       if (addr.toLowerCase() === deployer.address.toLowerCase()) {
         throw new Error(`${label} is the deployer address. Not allowed on mainnet.`);

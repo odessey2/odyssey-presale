@@ -1,46 +1,53 @@
-# Odyssey DEX presale contracts (whitepaper v1.2)
+# Odyssey DEX: ODX token, presale and vesting contracts
 
-## STATUS: NOT compiled, NOT tested, NOT audited
-This code was written without access to a Solidity compiler. Compile and run the tests first
-(`npm install && npx hardhat test`), expect to fix small errors, and get an independent audit
-before any mainnet deployment. Contracts that hold user money cannot be patched after launch.
+## Status
+- Independent technical review done. **Formal audit: in progress, report not published yet.**
+- Tests: `npx hardhat test` (50 passing; 6 mainnet-fork tests run only with `FORK=1`).
+- Do not deploy to mainnet before the audit report is published and every finding is fixed.
 
 ## Contracts
-- `OdysseyToken.sol`: ERC-20, 1.5B fixed mint, burn, permit, votes. No owner, no fees, no pause.
-- `OdysseyPresale.sol`: 17 rounds ($0.008 to $0.07), ETH/USDC/USDT, min $80, max $2,000 per wallet,
-  max $700 per round in rounds 1-5, partial fill with excess returned, unsold burned, claim 40% / 70% (30 days) / 100% (90 days),
-  70% of proceeds withdrawable by anyone to the treasury multisig, 30% liquidity share released only by the multisig.
-- `OdysseyVesting.sol`: linear vesting that starts at presale end + cliff (team, DAO treasury, strategic, advisors).
-- `mocks/`: test and testnet only.
+- `contracts/OdysseyToken.sol`: ERC-20, 1.5B ODX minted once, burn, permit, votes. No owner, no mint, no pause, no fees.
+- `contracts/OdysseyPresale.sol`: 17 rounds ($0.008 to $0.07), pay with ETH / USDC / USDT (Chainlink prices), min $80,
+  max $2,000 per wallet, max $700 per round in rounds 1-5. Every payment goes to the treasury in the same transaction.
+  No owner, no pause, no refunds. Buyers pass `minTokens` (slippage protection). Unsold tokens are burned.
+  Claims: 40% at the end, 70% after 30 days, 100% after 90 days.
+- `contracts/OdysseyVesting.sol`: linear vesting that starts at presale end + cliff (team, DAO treasury, strategic, advisors).
+- `contracts/dex/`: **testnet v0 only**. A simple constant-product AMM (0.3% fee), faucet and test tokens. NOT AUDITED.
+  It is not the anti-LVR / anti-MEV Uniswap v4 Hook described in the whitepaper; that Hook is not in this repository yet.
+- `contracts/mocks/`: tests and testnet only. Never deploy to mainnet.
 
-## Where the code differs from the whitepaper (update the text or the code)
-1. Price-feed age: ETH 2 hours (whitepaper says 1 hour; the ETH/USD feed's own heartbeat is 1 hour, so a 1-hour limit fails often).
-   Stablecoin feeds 25 hours (their heartbeat is 24 hours). Stablecoins are credited at min(feed price, $1).
-2. Purchases above a wallet or round limit revert; they are not partially filled. Only the "round sold out" case is partially filled.
-3. The 30% liquidity share goes to `liquidityWallet` when the treasury multisig calls `releaseLiquidity`. The contract cannot force
-   that wallet to use it only for the pool. That stays a public commitment.
-4. Months are 30 days (cliff 180 days). The security reserve (6%) and ecosystem/airdrop (25%) are sent to wallets you control
-   (use a multisig); the airdrop distribution (e.g. a Merkle claim contract) is not included.
-5. Presale start is a fixed timestamp in the constructor. Tokens must be in the contract before the start, or purchases revert.
+## Whitepaper v1.4 vs code
+1. ETH price feed may be at most 2 hours old (the ETH/USD heartbeat is 1 hour); stablecoin feeds at most 25 hours.
+   Stablecoins are credited at min(feed price, $1.00).
+2. A purchase over a wallet or round limit reverts. Only a "round sold out" purchase is partly filled, and the excess is returned.
+3. The 30% liquidity share of the proceeds is a public commitment, not enforced by code: the presale sends 100% to the treasury Safe.
+4. Months in vesting are 30 days. Ecosystem, security reserve and liquidity tokens are sent to project wallets (use Safes);
+   they are not locked by code. The airdrop distributor contract is not in this repository.
+5. Presale start is a fixed timestamp set in the constructor. The presale must hold 300M ODX before purchases work.
 
-## Programs you need
-Node.js 20+, Hardhat, OpenZeppelin Contracts 5, a code editor, Git.
-MetaMask or a hardware wallet (Ledger/Trezor), a Safe multisig (app.safe.global), an RPC provider (Alchemy or Infura),
-an Etherscan API key, test ETH from a Sepolia faucet. For the website: a web3 library (ethers or wagmi), WalletConnect project ID, hosting.
-Monitoring (Tenderly or OpenZeppelin Defender-style alerts) and an audit firm.
+## Setup
+Node.js 20+.
 
-## Order of work
-1. `npm install`, `npx hardhat test`, fix errors.
-2. Create the Safe multisig (4 of 7, 2 independent signers). Prepare all wallets in `.env`.
-3. Deploy to Sepolia (`npm run deploy:sepolia`), test every flow with several wallets, test round timeouts.
-4. Audit. Publish the report. Apply fixes and re-audit changes.
-5. Check every mainnet address in `scripts/deploy.js` against Chainlink and Etherscan.
-6. Deploy to mainnet with a dedicated deployer wallet, verify source on Etherscan, publish all addresses.
-7. Start with the presale start time far enough away to check the funded balance (300M ODX in the presale contract) before it opens.
-8. Legal review and geo-restriction before opening to the public.
+```
+npm install
+npx hardhat test
+```
 
-Never put private keys in the repo or share them with anyone.
+Mainnet fork tests (needs `MAINNET_RPC_URL` in `.env`), in PowerShell:
 
-## Audit
+```
+$env:FORK="1"
+npx hardhat test
+Remove-Item Env:FORK
+```
 
-This project has been audited by CertiK. The audit report details (date, audited commit, and public report link) will be added here.
+## Deploying
+1. Copy `.env.example` to `.env`. Fill in RPC URLs, the deployer key and the 8 project wallets. Never commit `.env`.
+2. On mainnet every project wallet must be a Safe with at least 2 signers; `scripts/deploy.js` refuses otherwise.
+   `PRESALE_START_UNIX` must be at least 1 hour in the future.
+3. Sepolia: `npm run deploy:sepolia`, then put the new addresses into `CFG` in `frontend/index.html`.
+4. Dry run on a mainnet fork: `scripts/dry-run-fork.js` (see the comments at the top of the file).
+5. Check the mainnet addresses: `node scripts/verify-mainnet-addresses.js`.
+6. Mainnet: `npm run deploy:mainnet`, verify the source on Etherscan, publish every address.
+
+Never put private keys in the repository or share them.

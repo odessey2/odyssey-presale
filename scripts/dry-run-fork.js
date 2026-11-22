@@ -1,4 +1,4 @@
-﻿// scripts/dry-run-fork.js
+// scripts/dry-run-fork.js
 // Full dry run of scripts/deploy.js on a LOCAL fork of Ethereum mainnet, followed by real-looking purchases.
 // Nothing is sent to the real network. Run in PowerShell, from the project folder:
 //   $env:FORK="1"
@@ -115,7 +115,7 @@ async function go() {
   try {
     const safe = await ethers.getContractAt(SAFE_ABI, safeAddr);
     const [threshold, owners, version] = await Promise.all([safe.getThreshold(), safe.getOwners(), safe.VERSION()]);
-    add("Treasury is a Safe", true, `version ${version}, ${owners.length} owners, threshold ${threshold}`);
+    add("Treasury is a Safe needing 2+ signatures", threshold >= 2n, `version ${version}, ${owners.length} owners, threshold ${threshold}`);
   } catch {
     add("Treasury is a Safe", false, "getThreshold/getOwners failed: is this address really a Safe on mainnet?");
   }
