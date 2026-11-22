@@ -1,11 +1,11 @@
-// Testnet only. Gives test USDC (and optionally a little ETH) to a test wallet.
+﻿// Testnet only. Gives test USDC (and optionally a little ETH) to a test wallet.
 // Usage (PowerShell):
 //   $env:BUYER="0xYourTestBuyerAddress"
 //   npx hardhat run scripts/mint-usdc.js --network sepolia
 require("dotenv").config();
 const { ethers, network } = require("hardhat");
 
-const USDC = "0x9389E3fE918eDcf1bb20a802Ec29A63DeCb825ff".toLowerCase(); // mock USDC of the current Sepolia deploy
+const USDC = (process.env.USDC_ADDRESS || "").toLowerCase();
 
 async function main() {
   if (network.name === "mainnet") throw new Error("Testnet only");
@@ -32,4 +32,5 @@ async function main() {
 }
 
 main().catch((e) => { console.error(e); process.exitCode = 1; });
+
 
