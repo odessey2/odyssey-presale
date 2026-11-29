@@ -308,4 +308,6 @@ This document is for information only. It is not an offer to sell, a request to 
 
 The presale may not be available to people in some countries. It is each person's responsibility to check the rules that apply to them. Before the presale opens, the project will get legal advice on how securities and crypto-asset laws apply to ODX and the presale, including MiCA, and will publish a summary of the result. Where the rules require it, the presale will be closed to residents of the affected countries.
 
-Legal entity and jurisdiction: to be published. Community channels (Telegram, Discord, X, LinkedIn): links to be published.
+Legal entity and jurisdiction: to be published.
+
+Official channels: website https://odysseypresale.com, X https://x.com/odysseydex, email contact@odysseypresale.com. Telegram: link to be published.
