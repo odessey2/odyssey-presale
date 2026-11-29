@@ -1,4 +1,6 @@
-﻿# Odyssey DEX: ODX token, presale and vesting contracts
+# Odyssey DEX: ODX token, presale and vesting contracts
+
+[Read the whitepaper (v1.5)](WHITEPAPER.md)
 
 ## Status
 - Independent technical review done. **Formal audit: in progress, report not published yet.**
