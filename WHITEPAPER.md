@@ -60,7 +60,7 @@ The design aims to reduce LVR and MEV so that more of that value stays in the po
 
 We claim only what can be checked.
 
-- **Independent audit.** The audit of the token, presale and vesting contracts is in progress and its report is not published yet. We will publish the full report and the exact audited code version as soon as it is ready. Until then we make no audit claim, and the presale may open before the report is out. The exchange contracts, including the anti-LVR and anti-MEV Hook, are audited separately: that audit begins before the exchange launches, an interim report is published during the presale, and the final report is published before the exchange goes live. Presale buyers pay before the final exchange audit exists. The presale contract passes every payment to the project treasury at once and does not hold money back, so the team commits to use the liquidity share only after the final exchange report is out (see sections 8.5 and 12). This commitment is not enforced by code.
+- **Independent audit.** The token, presale and vesting contracts have not been audited by an independent firm. An independent technical review was done and its findings were fixed, but that is not an audit, and we make no audit claim. The contracts cannot be changed after deployment, so a bug found later cannot be fixed in them. The exchange contracts, including the anti-LVR and anti-MEV Hook, are audited separately: that audit begins before the exchange launches, an interim report is published during the presale, and the final report is published before the exchange goes live. Presale buyers pay before the final exchange audit exists. The presale contract passes every payment to the project treasury at once and does not hold money back, so the team commits to use the liquidity share only after the final exchange report is out (see sections 8.5 and 12). This commitment is not enforced by code.
 - **Automated testing.** Every contract has unit tests and automated analysis in the development pipeline.
 - **Bug bounty.** A public bounty opens when the testnet starts and continues after launch. Reward levels and platform will be announced.
 - **Multisig and timelock.** Protocol keys sit in a Safe multisig that needs at least 2 of 3 signers. Sensitive changes pass through a timelock of at least 48 hours.
@@ -215,7 +215,7 @@ Tokens bought in the presale are claimed on the same contract after the presale 
 
 ### 8.7 Referral programme
 
-Your referral code is your wallet address, and it turns on after your first purchase. When someone buys through your link, you receive 7% of their purchase value in USDC. A buyer cannot refer themselves, and the referrer must have bought first. The programme runs outside the presale contract, and its terms may change after legal review.
+Your referral code is your wallet address, and it turns on after your first purchase. When someone buys through your link, you receive 7% of their purchase value in USDC. A buyer cannot refer themselves, and the referrer must have bought first. The programme runs outside the presale contract, and its terms may change.
 
 ### 8.8 Launch price and initial liquidity
 
@@ -243,7 +243,7 @@ Voting power comes from locked ODX, where a longer lock gives more weight, toget
 
 **Q3 2026: Completion and testing.** Contracts completed, automated tests written, presale website and whitepaper designed (done).
 
-**Q4 2026: Audit and preparation.** Independent technical review done and findings fixed. Team announced by name and role (done). In progress: website deployment, formal audit of the token, presale and vesting contracts. Planned: full test on Sepolia, audit report and exact code version published, legal review and geographic limits (MiCA), mainnet deployment before the presale starts, with Etherscan verification and published addresses, start of the exchange audit.
+**Q4 2026: Preparation.** Independent technical review done and findings fixed. Team announced by name and role (done). Full test on Sepolia (done). In progress: website deployment. Planned: mainnet deployment before the presale starts, with Etherscan verification and published addresses, start of the exchange audit.
 
 **Q1 2027: Presale and community.** The presale starts on 1 January 2027 at 14:00 UTC. Presale rounds continue (up to 204 days in total, so the presale ends by 24 July 2027 at the latest), monthly progress and spending reports, public exchange testnet with points campaign and airdrop, public bug bounty, interim exchange audit report.
 
@@ -278,7 +278,7 @@ Buying any crypto asset carries a high risk of loss. Please read these points be
 
 **Smart contract risk.** Contracts can contain bugs, even after audits. Funds can be lost.
 
-**Audit status risk.** The audit of the token, presale and vesting contracts is not finished and its report is not published yet. The presale may open before it is. Buyers pay without being able to read it, and the audit may find problems.
+**Audit status risk.** The token, presale and vesting contracts have not been audited by an independent firm. Buyers pay without any audit report, and a bug in these contracts cannot be fixed after deployment.
 
 **Exchange audit timing risk.** The final exchange audit is published after the presale. A later audit can find problems that delay or change the exchange. The commitment to wait before using the liquidity share rests on the team, not on code.
 
@@ -306,7 +306,7 @@ Buying any crypto asset carries a high risk of loss. Please read these points be
 
 This document is for information only. It is not an offer to sell, a request to buy, investment advice, legal advice or tax advice. ODX is not a share, a bond or a claim on the profits of any company, and the project makes no promise about its price or returns. The text may change as the project develops, and the latest version on the official website applies.
 
-The presale may not be available to people in some countries. It is each person's responsibility to check the rules that apply to them. Before the presale opens, the project will get legal advice on how securities and crypto-asset laws apply to ODX and the presale, including MiCA, and will publish a summary of the result. Where the rules require it, the presale will be closed to residents of the affected countries.
+The presale may not be available to people in some countries. It is each person's responsibility to check the rules that apply to them. The project has not obtained legal advice on how securities and crypto-asset laws apply to ODX and the presale, including MiCA. You should get your own advice before buying. Do not buy if the law of your country forbids it.
 
 Legal entity and jurisdiction: to be published.
 
