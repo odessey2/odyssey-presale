@@ -72,6 +72,12 @@ a{color:var(--ac)}
     <button id="claim" disabled>Claim</button>
   </section>
 
+  <section class="card" id="refcard" style="display:none">
+    <h2>Your referral link</h2>
+    <small>Share this link. When someone buys through it, you receive 7% of their purchase value in USDC. A buyer cannot refer themselves. The programme runs outside the presale contract and its terms may change.</small>
+    <input id="reflink" readonly style="margin-top:10px">
+    <button id="refcopy" style="width:100%;margin-top:10px">Copy link</button>
+  </section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js" integrity="sha384-6Zl0Pc8zjSz8KvmNeXRvUQgY4ryFb+BwDvKCmLYcBME0joAaru491tQgi9B7zsMM" crossorigin="anonymous"></script>
@@ -197,6 +203,7 @@ async function refresh() {
       $("clm").textContent = f(num(cl), 2) + " ODX";
       $("unl").textContent = up.toString() + "%";
       $("alw").textContent = "$" + f(A, 2);
+      showRef(pu);
       $("claim").disabled = cl === 0n;
       $("claim").textContent = "Claim";
     }
@@ -231,6 +238,33 @@ function upd() {
   btn.disabled = usd < 80 || usd > A;
 }
 
+const REF_MARK = "4f445852";
+function captureRef() {
+  try {
+    const q = new URLSearchParams(location.search).get("ref");
+    if (q && ethers.isAddress(q.toLowerCase())) localStorage.setItem("odx_ref", q.toLowerCase());
+  } catch (e) {}
+}
+function getRef() {
+  try {
+    const r = localStorage.getItem("odx_ref");
+    if (r && ethers.isAddress(r) && (!acct || r.toLowerCase() !== acct.toLowerCase())) return r.toLowerCase();
+  } catch (e) {}
+  return "";
+}
+function withRef(data) {
+  const r = getRef();
+  return r ? data + r.slice(2) + REF_MARK : data;
+}
+function showRef(pu) {
+  const c = $("refcard");
+  if (!c) return;
+  if (pu > 0n && acct) {
+    $("reflink").value = location.origin + location.pathname + "?ref=" + acct;
+    c.style.display = "block";
+  } else { c.style.display = "none"; }
+}
+captureRef();
 async function buy() {
   $("buy").disabled = true;
   try {
@@ -241,7 +275,7 @@ async function buy() {
     let tx;
     if (a === "ETH") {
       say("Confirm the purchase in your wallet...");
-      tx = await p.buyWithETH(minTok, { value: ethers.parseEther(raw) });
+      tx = await signer.sendTransaction({ to: CFG.presale, value: ethers.parseEther(raw), data: withRef(p.interface.encodeFunctionData("buyWithETH", [minTok])) });
     } else {
       const addr = CFG[a.toLowerCase()], amt = ethers.parseUnits(raw, 6);
       const t = new ethers.Contract(addr, ERC, signer);
@@ -252,7 +286,7 @@ async function buy() {
         await (await t.approve(CFG.presale, amt)).wait();
         say("Now confirm the purchase in your wallet...");
       }
-      tx = await p.buyWithToken(addr, amt, minTok);
+      tx = await signer.sendTransaction({ to: CFG.presale, data: withRef(p.interface.encodeFunctionData("buyWithToken", [addr, amt, minTok])) });
     }
     say("Waiting for confirmation...");
     await tx.wait();
@@ -287,6 +321,7 @@ setInterval(() => {
 $("conn").onclick = connect;
 $("buy").onclick = buy;
 $("claim").onclick = claim;
+if ($("refcopy")) $("refcopy").onclick = async () => { try { await navigator.clipboard.writeText($("reflink").value); say("Link copied.", "ok"); } catch (e) { $("reflink").select(); } };
 $("amt").oninput = upd;
 $("asset").onchange = () => { $("amt").value = ""; upd(); };
 if (window.ethereum) {
