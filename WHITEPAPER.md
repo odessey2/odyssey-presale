@@ -243,11 +243,11 @@ Voting power comes from locked ODX, where a longer lock gives more weight, toget
 
 **Q3 2026: Completion and testing.** Contracts completed, automated tests written, presale website and whitepaper designed (done).
 
-**Q4 2026: Audit and preparation.** Independent technical review done and findings fixed. Team announced by name and role (done). In progress: website deployment, formal audit of the token, presale and vesting contracts. Planned: full test on Sepolia, audit report and exact code version published, legal review and geographic limits (MiCA), mainnet deployment with Etherscan verification and published addresses, start of the presale, start of the exchange audit.
+**Q4 2026: Audit and preparation.** Independent technical review done and findings fixed. Team announced by name and role (done). In progress: website deployment, formal audit of the token, presale and vesting contracts. Planned: full test on Sepolia, audit report and exact code version published, legal review and geographic limits (MiCA), mainnet deployment before the presale starts, with Etherscan verification and published addresses, start of the exchange audit.
 
-**Q1 2027: Presale and community.** Presale rounds continue (up to 204 days in total), monthly progress and spending reports, public exchange testnet with points campaign and airdrop, public bug bounty, interim exchange audit report.
+**Q1 2027: Presale and community.** The presale starts on 1 January 2027 at 14:00 UTC. Presale rounds continue (up to 204 days in total, so the presale ends by 24 July 2027 at the latest), monthly progress and spending reports, public exchange testnet with points campaign and airdrop, public bug bounty, interim exchange audit report.
 
-**Q2 2027: Presale ends.** Unsold tokens are burned, claims open (40% at once, 30% after 30 days, 30% after 90 days), final exchange audit published.
+**Q2 to Q3 2027: Presale ends.** The presale ends when all 17 rounds are sold out, or after 204 days (24 July 2027 at the latest). Unsold tokens are burned, claims open (40% at once, 30% after 30 days, 30% after 90 days), final exchange audit published.
 
 **Q3 2027: Launch and listings.** Mainnet launch with step-by-step deposit limits, first ODX/USDC pool at \$0.07 with locked LP tokens, airdrop claims open. Listing goals on centralized and decentralized venues; no listing is agreed or guaranteed.
 
