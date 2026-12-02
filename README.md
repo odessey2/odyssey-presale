@@ -3,9 +3,9 @@
 [Read the whitepaper (v1.5)](WHITEPAPER.md)
 
 ## Status
-- Independent technical review done. **Formal audit: in progress, report not published yet.**
-- Tests: `npx hardhat test` (53 passing; 6 mainnet-fork tests run only with `FORK=1`).
-- Do not deploy to mainnet before the audit report is published and every finding is fixed.
+- Independent technical review done. **No formal audit has been done.**
+- Tests: `npx hardhat test` (57 passing; 6 mainnet-fork tests run only with `FORK=1`).
+- Deployed on Ethereum mainnet and verified on Etherscan. The contracts cannot be changed. Addresses: https://odysseypresale.com
 
 ## Contracts
 - `contracts/OdysseyToken.sol`: ERC-20, 1.5B ODX minted once, burn, permit, votes. No owner, no mint, no pause, no fees.
