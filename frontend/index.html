@@ -84,13 +84,13 @@ a{color:var(--ac)}
 <script>
 // ===== CONFIG: change only this block (e.g. for mainnet) =====
 const CFG = {
-  testnet: true,
-  chainId: 11155111, chainName: "Sepolia",
-  rpc: "https://ethereum-sepolia-rpc.publicnode.com",
-  explorer: "https://sepolia.etherscan.io",
-  presale: "0xb01627EFb48790571AEDe3e04Ef8D7d43dDE843C",
-  usdc: "0xE6A7F3075de371559c59Aa77e26b0673d4830cA3",
-  usdt: "0x7bBB6E10624b4cB0C6f58A47CA7B049881EfFc10"
+  testnet: false,
+  chainId: 1, chainName: "Ethereum",
+  rpc: "https://ethereum-rpc.publicnode.com",
+  explorer: "https://etherscan.io",
+  presale: "0x1676aF59D91C543D9C98f1D197414FE4E34aF5E7",
+  usdc: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+  usdt: "0xdAC17F958D2ee523a2206206994597C13D831ec7"
 };
 // =============================================================
 for (const k of ["presale", "usdc", "usdt"]) CFG[k] = CFG[k].toLowerCase();
