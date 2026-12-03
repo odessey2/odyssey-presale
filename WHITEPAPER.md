@@ -87,7 +87,15 @@ The airdrop is paid from the ecosystem allocation of the ODX supply. It is never
 
 ## 6. The ODX token
 
-The contract addresses will be published on the official website before the presale opens.
+The contracts are deployed on Ethereum mainnet and verified on Etherscan. Check every address on the official website https://odysseypresale.com before you pay.
+
+- ODX token: [0xbE5Efd33378547661fac9cc7CfA3cDfD51d924D1](https://etherscan.io/address/0xbE5Efd33378547661fac9cc7CfA3cDfD51d924D1)
+- Presale: [0x1676aF59D91C543D9C98f1D197414FE4E34aF5E7](https://etherscan.io/address/0x1676aF59D91C543D9C98f1D197414FE4E34aF5E7)
+- Treasury Safe: [0x30D9a9D42CBBE4aa4F626A1278e90D673D1158e1](https://etherscan.io/address/0x30D9a9D42CBBE4aa4F626A1278e90D673D1158e1)
+- Team vesting: [0xf13AB393102B04dA743fdc0641C31Da733167DFA](https://etherscan.io/address/0xf13AB393102B04dA743fdc0641C31Da733167DFA)
+- DAO treasury vesting: [0xc6C0323aA373198110898Ed4DB5434Cd3C85b5BD](https://etherscan.io/address/0xc6C0323aA373198110898Ed4DB5434Cd3C85b5BD)
+- Strategic reserve vesting: [0xf9C03c787461897C2f09d327E4814095a31139e8](https://etherscan.io/address/0xf9C03c787461897C2f09d327E4814095a31139e8)
+- Advisors vesting: [0x01c2ebfDf761aec3015576037a1A43dA7c28E781](https://etherscan.io/address/0x01c2ebfDf761aec3015576037a1A43dA7c28E781)
 
 | Property | Value |
 |---|---|
@@ -243,7 +251,7 @@ Voting power comes from locked ODX, where a longer lock gives more weight, toget
 
 **Q3 2026: Completion and testing.** Contracts completed, automated tests written, presale website and whitepaper designed (done).
 
-**Q4 2026: Preparation.** Independent technical review done and findings fixed. Team announced by name and role (done). Full test on Sepolia (done). In progress: website deployment. Planned: mainnet deployment before the presale starts, with Etherscan verification and published addresses, start of the exchange audit.
+**Q4 2026: Preparation.** Independent technical review done and findings fixed. Team announced by name and role (done). Full test on Sepolia (done). Website deployed (done). Mainnet deployment with Etherscan verification and published addresses (done). Planned: start of the exchange audit.
 
 **Q1 2027: Presale and community.** The presale starts on 1 January 2027 at 14:00 UTC. Presale rounds continue (up to 204 days in total, so the presale ends by 24 July 2027 at the latest), monthly progress and spending reports, public exchange testnet with points campaign and airdrop, public bug bounty, interim exchange audit report.
 
